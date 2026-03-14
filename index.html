@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat with Nina — Nina Schwalbe for Congress NY-12</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #006B5E;
+      --teal-light: #00897B;
+      --coral: #E8573A;
+      --cream: #FFF8F0;
+      --sand: #F5EDE3;
+      --navy: #1A2332;
+      --white: #FFFFFF;
+      --gray-100: #F7F7F7;
+      --gray-200: #E8E8E8;
+      --gray-500: #888;
+      --gray-700: #444;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--navy);
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 64px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .nav-logo {
+      color: var(--white);
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: #A8E6CF; }
+    .nav-links { display: flex; gap: 20px; align-items: center; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--coral);
+      color: var(--white);
+      border: none;
+      padding: 8px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #d14a2f; }
+
+    /* MAIN LAYOUT */
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    /* HERO HEADER */
+    .chat-hero {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+      padding: 40px 32px 32px;
+      text-align: center;
+      color: var(--white);
+    }
+    .chat-hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .chat-hero p {
+      font-size: 15px;
+      opacity: 0.9;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+    .chat-hero .tagline {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* MESSAGES */
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: var(--cream);
+    }
+    .message {
+      display: flex;
+      gap: 12px;
+      max-width: 85%;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .message.bot { align-self: flex-start; }
+    .message.user { align-self: flex-end; flex-direction: row-reverse; }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .bot .avatar { background: var(--teal); color: var(--white); }
+    .user .avatar { background: var(--coral); color: var(--white); }
+
+    .bubble {
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .bot .bubble {
+      background: var(--white);
+      color: var(--navy);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .user .bubble {
+      background: var(--teal);
+      color: var(--white);
+      border-bottom-right-radius: 4px;
+    }
+    .bubble a {
+      color: var(--coral);
+      text-decoration: underline;
+    }
+    .user .bubble a {
+      color: #A8E6CF;
+    }
+
+    /* QUICK ACTIONS */
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 20px 16px;
+      background: var(--cream);
+    }
+    .quick-btn {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      color: var(--teal);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .quick-btn:hover {
+      background: var(--teal);
+      color: var(--white);
+      border-color: var(--teal);
+    }
+
+    /* INPUT */
+    .input-area {
+      padding: 16px 20px 20px;
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      gap: 10px;
+    }
+    .input-area input {
+      flex: 1;
+      padding: 14px 18px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+      background: var(--gray-100);
+    }
+    .input-area input:focus { border-color: var(--teal); background: var(--white); }
+    .input-area button {
+      background: var(--teal);
+      color: var(--white);
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .input-area button:hover { background: var(--teal-light); }
+
+    /* TYPING INDICATOR */
+    .typing { display: flex; gap: 4px; padding: 8px 0; }
+    .typing span {
+      width: 8px; height: 8px; background: var(--gray-500);
+      border-radius: 50%; animation: bounce 1.4s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-6px); }
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      padding: 20px 32px;
+      text-align: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 12px;
+    }
+    footer a { color: #A8E6CF; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .chat-hero { padding: 28px 20px 24px; }
+      .chat-hero h1 { font-size: 22px; }
+      .message { max-width: 92%; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://www.ninafornyc.com/" class="nav-logo" target="_blank">Nina for <span>NYC</span></a>
+  <ul class="nav-links">
+    <li><a href="https://www.ninafornyc.com/about" target="_blank">About</a></li>
+    <li><a href="https://www.ninafornyc.com/policy" target="_blank">Policy</a></li>
+    <li><a href="https://www.ninafornyc.com/media" target="_blank">Media</a></li>
+    <li><a href="https://secure.actblue.com/donate/ninaonline" target="_blank" class="nav-cta">Donate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="chat-hero">
+  <div class="tagline">Healthy People. Healthy Democracy.</div>
+  <h1>Chat with Nina's Campaign</h1>
+  <p>Ask about Nina Schwalbe's platform, her vision for NY-12, how to volunteer, or anything else about the campaign.</p>
+</div>
+
+<!-- CHAT -->
+<div class="chat-container">
+  <div class="messages" id="messages">
+    <!-- Welcome message inserted by JS -->
+  </div>
+
+  <div class="quick-actions" id="quickActions">
+    <button class="quick-btn" onclick="sendQuick('Who is Nina Schwalbe?')">Who is Nina?</button>
+    <button class="quick-btn" onclick="sendQuick('What are her key policy positions?')">Key policies</button>
+    <button class="quick-btn" onclick="sendQuick('How can I volunteer?')">Volunteer</button>
+    <button class="quick-btn" onclick="sendQuick('How do I donate?')">Donate</button>
+    <button class="quick-btn" onclick="sendQuick('What district is this?')">The district</button>
+    <button class="quick-btn" onclick="sendQuick('Why is she running?')">Why she's running</button>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Ask about Nina's campaign..." onkeydown="if(event.key==='Enter')sendMessage()" />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<footer>
+  <p>Paid for by Nina Schwalbe for Congress &middot; <a href="https://www.ninafornyc.com/" target="_blank">ninafornyc.com</a> &middot; <a href="mailto:info@ninafornyc.com">info@ninafornyc.com</a></p>
+  <p style="margin-top:4px;">This chatbot provides general campaign information. For official statements, visit <a href="https://www.ninafornyc.com/" target="_blank">ninafornyc.com</a>.</p>
+</footer>
+
+<script>
+const CAMPAIGN = {
+  name: "Nina Schwalbe",
+  office: "U.S. Representative for New York's 12th Congressional District (NY-12)",
+  party: "Democrat",
+  slogan: "Healthy People. Healthy Democracy.",
+  website: "https://www.ninafornyc.com",
+  donate: "https://secure.actblue.com/donate/ninaonline",
+  email: "info@ninafornyc.com",
+  social: {
+    facebook: "https://facebook.com/ninafornyc",
+    instagram: "https://instagram.com/ninafornyc",
+    twitter: "https://x.com/nschwalbe",
+    linkedin: "https://linkedin.com/in/nina-schwalbe/",
+    tiktok: "https://tiktok.com/@nina.schwalbe"
+  },
+  bio: `Nina Schwalbe is a sixth-generation New Yorker and public health leader running for Congress in New York's 12th Congressional District. She has spent her career working to fix broken systems and protect communities — and now she's bringing that fight to Washington. Nina is determined to make NY-12 healthier, more affordable, and more prepared for what's to come.`,
+  whyRunning: `Nina is running because the federal government has taken an ax to our rights, destroying the systems designed to protect us. She believes the attacks we face are a blatant example of malice, neglect, and ignorance — and that NY-12 deserves a representative who will fight back with expertise and determination. As a public health leader, she understands the systems that keep people safe and is ready to defend and rebuild them.`,
+  platform: {
+    "Public Health & Healthcare": "As a public health leader, Nina's top priority is ensuring every New Yorker has access to quality, affordable healthcare. She will fight to protect and expand healthcare coverage, defend reproductive rights, and ensure our public health infrastructure is strong enough to handle future crises.",
+    "Democracy & Voting Rights": "Nina believes a healthy democracy requires active participation and protected rights. She will fight against voter suppression, defend democratic institutions, and work to restore trust in government.",
+    "Affordable Housing": "NY-12 faces a housing affordability crisis. Nina will fight for policies that protect tenants, expand affordable housing, and ensure families can stay in the communities they love.",
+    "Climate & Environment": "Nina supports bold climate action that creates good jobs while protecting our planet. She will push for clean energy investments, environmental justice, and resilient infrastructure for New York City.",
+    "Economic Justice": "Nina will fight for working families — supporting fair wages, workers' rights, and economic policies that close the gap between the ultra-wealthy and everyone else.",
+    "Education": "Every child in NY-12 deserves access to world-class public education. Nina will fight for fully funded schools, affordable higher education, and support for educators."
+  },
+  district: `New York's 12th Congressional District covers parts of Manhattan and Brooklyn, including some of New York City's most vibrant and diverse neighborhoods. It is home to working families, immigrants, artists, professionals, and communities that make New York City what it is.`,
+  volunteer: `There are many ways to get involved with Nina's campaign! You can volunteer to canvass, phone bank, text bank, attend events, or help with outreach. Visit the Get Involved page on the campaign website to sign up.`,
+};
+
+const knowledgeBase = [
+  {
+    keywords: ["who", "nina", "about", "background", "bio", "biography", "tell me about"],
+    response: () => `<strong>Nina Schwalbe</strong> is a sixth-generation New Yorker and public health leader running as a Democrat for Congress in <strong>NY-12</strong>.<br><br>${CAMPAIGN.bio}<br><br>Learn more: <a href="${CAMPAIGN.website}/about" target="_blank">About Nina</a>`
+  },
+  {
+    keywords: ["why", "running", "reason", "motivation", "why is she"],
+    response: () => `${CAMPAIGN.whyRunning}<br><br>Her campaign slogan says it all: <strong>"${CAMPAIGN.slogan}"</strong>`
+  },
+  {
+    keywords: ["policy", "policies", "platform", "issues", "positions", "stance", "plan"],
+    response: () => {
+      let r = `Nina's platform centers on <strong>"${CAMPAIGN.slogan}"</strong> Here are her key priorities:<br><br>`;
+      for (const [issue, desc] of Object.entries(CAMPAIGN.platform)) {
+        r += `<strong>${issue}:</strong> ${desc}<br><br>`;
+      }
+      r += `Read the full platform: <a href="${CAMPAIGN.website}/policy" target="_blank">Policy Page</a>`;
+      return r;
+    }
+  },
+  {
+    keywords: ["health", "healthcare", "medical", "hospital", "insurance", "public health"],
+    response: () => `${CAMPAIGN.platform["Public Health & Healthcare"]}<br><br>As a public health leader by profession, this is deeply personal to Nina. Learn more: <a href="${CAMPAIGN.website}/policy" target="_blank">Full Platform</a>`
+  },
+  {
+    keywords: ["democracy", "voting", "vote", "rights", "election"],
+    response: () => `${CAMPAIGN.platform["Democracy & Voting Rights"]}<br><br>More details: <a href="${CAMPAIGN.website}/policy" target="_blank">Policy Page</a>`
+  },
+  {
+    keywords: ["housing", "rent", "affordable", "tenant", "apartment"],
+    response: () => `${CAMPAIGN.platform["Affordable Housing"]}<br><br>More details: <a href="${CAMPAIGN.website}/policy" target="_blank">Policy Page</a>`
+  },
+  {
+    keywords: ["climate", "environment", "green", "energy", "sustainability"],
+    response: () => `${CAMPAIGN.platform["Climate & Environment"]}<br><br>More details: <a href="${CAMPAIGN.website}/policy" target="_blank">Policy Page</a>`
+  },
+  {
+    keywords: ["economy", "economic", "jobs", "wages", "workers", "labor", "income", "inequality"],
+    response: () => `${CAMPAIGN.platform["Economic Justice"]}<br><br>More details: <a href="${CAMPAIGN.website}/policy" target="_blank">Policy Page</a>`
+  },
+  {
+    keywords: ["education", "school", "college", "student", "teacher"],
+    response: () => `${CAMPAIGN.platform["Education"]}<br><br>More details: <a href="${CAMPAIGN.website}/policy" target="_blank">Policy Page</a>`
+  },
+  {
+    keywords: ["district", "ny-12", "ny12", "where", "area", "neighborhood", "manhattan", "brooklyn"],
+    response: () => `${CAMPAIGN.district}<br><br>Nina is running to represent this district in the <strong>U.S. House of Representatives</strong>.`
+  },
+  {
+    keywords: ["volunteer", "help", "canvass", "phone bank", "get involved", "join", "sign up"],
+    response: () => `${CAMPAIGN.volunteer}<br><br>Sign up here: <a href="${CAMPAIGN.website}/get-involved" target="_blank">Get Involved</a><br><br>You can also reach the campaign at <a href="mailto:${CAMPAIGN.email}">${CAMPAIGN.email}</a>.`
+  },
+  {
+    keywords: ["donate", "contribution", "money", "support", "actblue", "chip in"],
+    response: () => `You can support Nina's campaign by donating through ActBlue. Suggested amounts are $25, $50, $100, $250, or $500 — but any amount helps!<br><br><strong><a href="${CAMPAIGN.donate}" target="_blank">Donate Now via ActBlue</a></strong><br><br>Nina's campaign is powered by grassroots supporters, not corporate donors.`
+  },
+  {
+    keywords: ["contact", "email", "reach", "phone", "office"],
+    response: () => `You can reach Nina's campaign at:<br><br><strong>Email:</strong> <a href="mailto:${CAMPAIGN.email}">${CAMPAIGN.email}</a><br><br><strong>Social Media:</strong><br>
+      &bull; <a href="${CAMPAIGN.social.facebook}" target="_blank">Facebook</a><br>
+      &bull; <a href="${CAMPAIGN.social.instagram}" target="_blank">Instagram</a><br>
+      &bull; <a href="${CAMPAIGN.social.twitter}" target="_blank">X / Twitter</a><br>
+      &bull; <a href="${CAMPAIGN.social.linkedin}" target="_blank">LinkedIn</a><br>
+      &bull; <a href="${CAMPAIGN.social.tiktok}" target="_blank">TikTok</a><br><br>
+      Visit <a href="${CAMPAIGN.website}/contact" target="_blank">the contact page</a> for more.`
+  },
+  {
+    keywords: ["social media", "facebook", "instagram", "twitter", "tiktok", "linkedin", "follow"],
+    response: () => `Follow Nina's campaign on social media:<br><br>
+      &bull; <a href="${CAMPAIGN.social.facebook}" target="_blank">Facebook @ninafornyc</a><br>
+      &bull; <a href="${CAMPAIGN.social.instagram}" target="_blank">Instagram @ninafornyc</a><br>
+      &bull; <a href="${CAMPAIGN.social.twitter}" target="_blank">X / Twitter @nschwalbe</a><br>
+      &bull; <a href="${CAMPAIGN.social.linkedin}" target="_blank">LinkedIn</a><br>
+      &bull; <a href="${CAMPAIGN.social.tiktok}" target="_blank">TikTok @nina.schwalbe</a>`
+  },
+  {
+    keywords: ["slogan", "motto", "tagline", "message"],
+    response: () => `Nina's campaign slogan is <strong>"${CAMPAIGN.slogan}"</strong> — reflecting her belief that public health and democratic participation are deeply connected. A healthy society requires both healthy people and a healthy democracy.`
+  },
+  {
+    keywords: ["endorsement", "endorsed", "support", "backing"],
+    response: () => `For the latest endorsements and supporter information, please visit <a href="${CAMPAIGN.website}" target="_blank">ninafornyc.com</a>. The campaign is building a broad coalition of community leaders, organizations, and grassroots supporters across NY-12.`
+  },
+  {
+    keywords: ["event", "town hall", "rally", "meeting", "gathering"],
+    response: () => `Nina's campaign regularly hosts events including town halls, community meetings, and volunteer gatherings across NY-12. Check the campaign website for upcoming events: <a href="${CAMPAIGN.website}" target="_blank">ninafornyc.com</a><br><br>Want to host an event? Reach out at <a href="mailto:${CAMPAIGN.email}">${CAMPAIGN.email}</a>.`
+  },
+];
+
+function findResponse(input) {
+  const lower = input.toLowerCase();
+  let bestMatch = null;
+  let bestScore = 0;
+
+  for (const entry of knowledgeBase) {
+    let score = 0;
+    for (const kw of entry.keywords) {
+      if (lower.includes(kw)) score++;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestMatch = entry;
+    }
+  }
+
+  if (bestMatch && bestScore > 0) return bestMatch.response();
+
+  return `Thanks for your question! I'm here to help with information about <strong>Nina Schwalbe's campaign</strong> for Congress in NY-12.<br><br>Here are some things I can help with:<br>
+    &bull; Nina's background and why she's running<br>
+    &bull; Policy positions and platform<br>
+    &bull; How to volunteer or donate<br>
+    &bull; Contact info and social media<br>
+    &bull; District information<br><br>
+    For specific questions, visit <a href="${CAMPAIGN.website}" target="_blank">ninafornyc.com</a> or email <a href="mailto:${CAMPAIGN.email}">${CAMPAIGN.email}</a>.`;
+}
+
+function addMessage(text, type) {
+  const messagesEl = document.getElementById('messages');
+  const msg = document.createElement('div');
+  msg.className = `message ${type}`;
+  msg.innerHTML = `
+    <div class="avatar">${type === 'bot' ? 'N' : 'You'}</div>
+    <div class="bubble">${text}</div>
+  `;
+  messagesEl.appendChild(msg);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function showTyping() {
+  const messagesEl = document.getElementById('messages');
+  const msg = document.createElement('div');
+  msg.className = 'message bot';
+  msg.id = 'typing';
+  msg.innerHTML = `
+    <div class="avatar">N</div>
+    <div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>
+  `;
+  messagesEl.appendChild(msg);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typing');
+  if (el) el.remove();
+}
+
+function sendMessage() {
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, 'user');
+  input.value = '';
+
+  // Hide quick actions after first message
+  document.getElementById('quickActions').style.display = 'none';
+
+  showTyping();
+  setTimeout(() => {
+    removeTyping();
+    addMessage(findResponse(text), 'bot');
+  }, 600 + Math.random() * 800);
+}
+
+function sendQuick(text) {
+  document.getElementById('userInput').value = text;
+  sendMessage();
+}
+
+// Welcome message
+window.addEventListener('DOMContentLoaded', () => {
+  addMessage(
+    `Hi there! I'm the Nina for NYC campaign assistant. I can answer questions about <strong>Nina Schwalbe</strong>, her platform for <strong>NY-12</strong>, how to get involved, and more.<br><br>What would you like to know?`,
+    'bot'
+  );
+});
+</script>
+
+</body>
+</html>
